@@ -161,11 +161,3 @@ STAGES.basileon = {
     }
   }
 };
-
-Game.screens.ending = menuScreen({
-  title: 'Basileon is defeated', top: 225, back: 'home',
-  lines: () => ['', '', 'The evil king has fallen.', '', 'The ending scene arrives in Step 10B.'],
-  items: () => [{ label: 'Back', action: () => Game.go('home') }]
-});
-Game.screens.ending.click = () => Game.go('home');
-Game.screens.ending.key = () => Game.go('home');

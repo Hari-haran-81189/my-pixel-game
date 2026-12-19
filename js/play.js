@@ -17,6 +17,7 @@ function startStage(stage, x = 40, checkpoint = 0) {
 function startGame() { startStage(1, 230); storeHero(); Game.go('play'); }
 function continueGame() {
   const data = loadGame();
+  if (data.stage === 'ending') { Game.go('ending'); return; }   // finished game: watch the ending
   if (data.stage === 1) startStage(1, data.x, data.checkpoint || 0);
   else startStage(data.stage);        // puzzle rooms restart from the door
   Game.go('play');
