@@ -75,10 +75,7 @@ Game.screens.ending = {
       let lx = 205, ly = 168 + Math.sin(fin.t * 3) * 5, a = 1;       // Light
       if (step === 6) { const p = Math.min(1, tt / 1.5); lx = 205 + 40 * p; ly = 168 - 22 * p; a = 1 - p * 0.7; }
       else if (step > 6) { lx = 245; ly = GROUND - 66; a = 0; }
-      if (a > 0) {
-        box(lx - 8, ly - 8, 20, 20, `rgba(255,240,160,${0.3 * a})`);
-        box(lx - 2, ly - 2, 6, 6, `rgba(255,246,192,${a})`);
-      }
+      if (a > 0) drawLight(lx, ly, a);
       fakeMax.x = 170; drawHero(fakeMax);
     } else if (item.s === 'portal') {
       templeBackground();

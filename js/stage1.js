@@ -1,13 +1,30 @@
 // stage1.js: checkpoints, temple goal and enemy positions
-const CHECKPOINTS = [980, 1540];
-const GOAL_X = 2320;
+// The length of Stage 1. Change this one number to make the stage longer or shorter.
+const STAGE1_LEN = 7600;
+const CHECKPOINTS = [1500, 3000, 4500, 6000];
+const GOAL_X = STAGE1_LEN - 180;
 
+// Stone ledges every so often: small stairs of two or three steps
+const STAGE1_LEDGES = (() => {
+  const list = [];
+  for (let x = 300, i = 0; x < STAGE1_LEN - 400; x += 420, i++) {
+    list.push({ x, top: 40, w: 90 }, { x: x + 120, top: 80, w: 80 });
+    if (i % 3 === 0) list.push({ x: x + 250, top: 44, w: 90 }, { x: x + 370, top: 88, w: 70 });
+  }
+  return list;
+})();
+
+// Animals are spread along the whole stage, but never right at the start,
+// the checkpoints or the temple, so the player always has a calm moment
 function spawnEnemies() {
-  enemies = [
-    ...[520, 1250, 1750, 2250].map(x => new Jaguar(x)),
-    ...[860, 1420, 2100].map(x => new Snake(x)),
-    ...[760, 1330, 1960].map(x => new Spider(x))
-  ];
+  const safe = x => x > 400 && x < GOAL_X - 250 && CHECKPOINTS.every(c => Math.abs(x - c) > 170);
+  const spread = (first, gap, make) => {
+    for (let x = first; x < STAGE1_LEN; x += gap) if (safe(x)) enemies.push(make(x));
+  };
+  enemies = [];
+  spread(520, 650, x => new Jaguar(x));
+  spread(860, 480, x => new Snake(x));
+  spread(1100, 560, x => new Spider(x));
 }
 
 function drawStage1(hero) {
@@ -23,10 +40,10 @@ function drawStage1(hero) {
   box(t + 18, GROUND - 62, 44, 62, '#14120f');      // doorway
 }
 
-const JUNGLE_PLATFORMS = PLATFORMS;
+const JUNGLE_PLATFORMS = STAGE1_LEDGES;
 
 STAGES[1] = {
-  setup() { LEVEL_W = 2400; PLATFORMS = JUNGLE_PLATFORMS; spawnEnemies(); },
+  setup() { LEVEL_W = STAGE1_LEN + 100; PLATFORMS = JUNGLE_PLATFORMS; spawnEnemies(); },
   update(h, oldX, dt) {
     for (const e of enemies) e.update(dt, h);
     if (h.hp <= 0) {                          // back to the last checkpoint
@@ -44,5 +61,9 @@ STAGES[1] = {
     }
     if (h.x >= GOAL_X) { startStage(2); storeHero(); }   // into the temple
   },
-  draw(h) { drawLevel(); drawStage1(h); }
+  draw(h) {
+    drawLevel();
+    box(0, 0, W, H, `rgba(10,25,60,${Math.min(1, camera / STAGE1_LEN) * 0.3})`);   // the jungle gets darker as you go deeper
+    drawStage1(h);
+  }
 };

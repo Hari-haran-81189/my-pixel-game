@@ -133,8 +133,7 @@ STAGES[3] = {
     light.x += (h.x - h.dir * 22 - light.x) * 0.05;          // Light follows
     light.y += (GROUND - h.y - 46 + Math.sin(Game.time * 3) * 4 - light.y) * 0.05;
     const x = Math.round(light.x - camera), y = Math.round(light.y);
-    box(x - 5, y - 5, 12, 12, 'rgba(255,240,160,0.3)');
-    box(x - 1, y - 1, 4, 4, '#fff6c0');
+    drawLight(x, y);                           // the fairy (drawn in art2.js)
   }
 };
 
