@@ -97,7 +97,7 @@ STAGES[3].update = (h, oldX, dt) => {
 STAGES[3].front = h => {
   base.front(h);
   const el = ELEMENTS[unlocked[current]];
-  for (const r of rocks) box(r.x - camera - 3, GROUND - r.y - 3, 6, 6, '#9a938a');
+  drawEnemyRocks();                        // rock imp rocks (art5.js)
   if (unlocked[current] === 'air' && swing > 0) {      // air-coloured slash
     ctx.strokeStyle = el.color;
     ctx.lineWidth = 3;

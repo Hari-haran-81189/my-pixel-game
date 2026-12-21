@@ -138,7 +138,7 @@ STAGES.aeolon = {
   },
   front(h) {
     STAGES[3].front(h);
-    for (const f of feathers) box(Math.round(f.x) - 3, Math.round(GROUND - f.y) - 2, 6, 4, '#e9f2ff');
+    drawFeathers();                          // Aeolon's feathers (art5.js)
     const b = arena.boss;
     if (b && b.hp > 0) {                       // boss health bar
       box(150, 8, 180, 12, '#06120f');

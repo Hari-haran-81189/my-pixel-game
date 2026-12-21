@@ -3,8 +3,8 @@
 // Edit the credits here
 const CREDITS = [
   'MYTHICAL', '', 'A story of a brave explorer', '', '',
-  'Story and game design', 'The creator of this game', '',
-  'Programming', 'Built step by step with Claude', '',
+  'Story and game design', 'HARIHARAN B', '',
+  'Programming', 'BY AI', '',
   'Music and sound', 'Made in code with Web Audio', '', '',
   'Special thanks', 'Everyone who played', '', '', 'THE END'
 ];

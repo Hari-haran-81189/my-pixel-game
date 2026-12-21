@@ -108,15 +108,11 @@ STAGES.thalassos = {
     box(0, GROUND, W, 5, '#4fb3b0');
     for (const p of PLATFORMS) { box(p.x, GROUND - p.top, p.w, 12, '#4a7a86'); box(p.x, GROUND - p.top, p.w, 4, '#7fd6c6'); }
     const b = lair.boss;
-    if (b.state === 'warnSlam') {                                   // blue mark: leave this spot
-      box(b.mark - 22, GROUND - 3, 44, 5, Math.floor(Game.time * 8) % 2 ? '#6ec6ff' : '#ff4d3d');
-    } else if (b.state === 'slam') {
-      box(b.mark - 22, GROUND - 90, 44, 90, '#bfeaff'); box(b.mark - 12, GROUND - 90, 24, 90, '#ffffff');
-    }
+    drawSlamMark(b);                           // slam mark and water spout (art5.js)
   },
   front(h) {
     STAGES[3].front(h);
-    for (const b of blobs) { box(Math.round(b.x) - 4, Math.round(GROUND - b.y) - 4, 8, 8, '#5fd6c8'); }
+    drawBlobs();                             // spit blobs (art5.js)
     const b = lair.boss;
     if (b.hp > 0) {
       box(150, 8, 180, 12, '#06120f');

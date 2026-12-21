@@ -97,10 +97,7 @@ STAGES.gaiakron = {
     box(0, GROUND, W, H - GROUND, '#3b3226');
     box(0, GROUND, W, 5, '#7f8a4a');
     for (const p of PLATFORMS) { box(p.x, GROUND - p.top, p.w, 12, '#6b5d48'); box(p.x, GROUND - p.top, p.w, 4, '#a3c26b'); }
-    for (const w of waves) {                                          // ground waves
-      box(Math.round(w.x), GROUND - 16, 20, 16, '#8c7a55');
-      box(Math.round(w.x) + 4, GROUND - 24, 12, 8, '#a3c26b');
-    }
+    drawWaves();                               // ground waves (art5.js)
     drawFall();
   },
   front(h) {

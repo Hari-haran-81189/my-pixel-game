@@ -122,15 +122,11 @@ STAGES.pyrokles = {
     box(0, GROUND, W, H - GROUND, '#3a1d17');
     box(0, GROUND, W, 5, '#c8552b');
     for (const p of PLATFORMS) { box(p.x, GROUND - p.top, p.w, 12, '#5a3a30'); box(p.x, GROUND - p.top, p.w, 4, '#e0763a'); }
-    for (const f of flames) {                                         // flames left by bombs
-      const hgt = 14 + Math.floor(Game.time * 12 + f.x) % 3 * 4;
-      box(Math.round(f.x) - 16, GROUND - hgt, 32, hgt, '#ff8a3d');
-      box(Math.round(f.x) - 8, GROUND - hgt + 4, 16, hgt - 4, '#ffe066');
-    }
+    drawGroundFlames();                        // flames left by bombs (art5.js)
   },
   front(h) {
     STAGES[3].front(h);
-    for (const b of bombs) box(Math.round(b.x) - 5, Math.round(GROUND - b.y) - 5, 10, 10, b.bomb ? '#ff6b2d' : '#ffb347');
+    drawBombs();                             // bombs and fireballs (art5.js)
     const b = roost.boss;
     if (b.hp > 0) {
       box(150, 8, 180, 12, '#06120f');

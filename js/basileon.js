@@ -147,7 +147,7 @@ STAGES.basileon = {
   },
   front(h) {
     STAGES[3].front(h);
-    for (const s of shots) box(Math.round(s.x) - 5, Math.round(GROUND - s.y) - 5, 10, 10, '#ff8a3d');
+    drawShots();                             // Basileon's fireballs (art5.js)
     const b = throne.boss;
     if (b.hp > 0) {
       box(130, 8, 220, 12, '#06120f');
